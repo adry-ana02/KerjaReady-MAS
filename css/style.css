@@ -375,9 +375,225 @@ a:focus-visible {
     color: var(--muted);
 }
 
+/* =========================================
+   9. PROBLEM STATEMENT SECTIONS
+   ========================================= */
+.problem {
+  padding: var(--section-padding, 4.5rem 0);
+  background-color: var(--bg-subtle, #f8fafc);
+}
+
+.problem .card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 2.25rem;
+}
+
+.problem .feature-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 1.75rem;
+  background-color: var(--surface-color, #ffffff);
+  border: 1px solid var(--border-color, #e2e8f0);
+  border-radius: var(--radius-lg, 14px);
+  box-shadow: var(--shadow-sm, 0 4px 16px rgba(15, 23, 42, 0.05));
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.problem .feature-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent-color, #2563eb);
+  box-shadow: var(--shadow-md, 0 12px 28px rgba(15, 23, 42, 0.08));
+}
+
+.problem .card-icon {
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.problem .feature-card h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text-primary, #0f172a);
+}
+
+.problem .feature-card p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--text-secondary, #475569);
+}
+
+/* =========================================
+  10. HOW IT WORKS SECTION
+   ========================================= */
+.how-it-works {
+  padding: var(--section-padding, 4.5rem 0);
+  background-color: var(--surface-color, #ffffff);
+}
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 2.25rem;
+}
+
+.step-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.6rem;
+  background-color: var(--bg-subtle, #f8fafc);
+  border: 1px solid var(--border-color, #e2e8f0);
+  border-radius: var(--radius-lg, 14px);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.step-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent-color, #2563eb);
+}
+
+.step-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--accent-contrast, #ffffff);
+  background-color: var(--accent-color, #2563eb);
+}
+
+.step-card h3 {
+  margin: 0.25rem 0 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-primary, #0f172a);
+}
+
+.step-card p {
+  margin: 0;
+  font-size: 0.925rem;
+  line-height: 1.65;
+  color: var(--text-secondary, #475569);
+}
+
+/* =========================================
+   11. CONTACT US SECTION
+   ========================================= */
+.contact {
+  padding: var(--section-padding, 4.5rem 0);
+  background-color: var(--bg-subtle, #f8fafc);
+}
+
+.contact-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  gap: 2.25rem;
+  align-items: start;
+  margin-top: 2.25rem;
+}
+
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.75rem;
+  background-color: var(--surface-color, #ffffff);
+  border: 1px solid var(--border-color, #e2e8f0);
+  border-radius: var(--radius-lg, 14px);
+  box-shadow: var(--shadow-sm, 0 4px 16px rgba(15, 23, 42, 0.05));
+}
+
+.contact-info p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-secondary, #475569);
+}
+
+.contact-info strong {
+  color: var(--text-primary, #0f172a);
+  font-weight: 600;
+}
+
+.contact-info a {
+  color: var(--accent-color, #2563eb);
+  text-decoration: none;
+  word-break: break-word;
+}
+
+.contact-info a:hover,
+.contact-info a:focus-visible {
+  text-decoration: underline;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  padding: 1.75rem;
+  background-color: var(--surface-color, #ffffff);
+  border: 1px solid var(--border-color, #e2e8f0);
+  border-radius: var(--radius-lg, 14px);
+  box-shadow: var(--shadow-sm, 0 4px 16px rgba(15, 23, 42, 0.05));
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.form-group label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-primary, #0f172a);
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.75rem 0.9rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--text-primary, #0f172a);
+  background-color: var(--bg-subtle, #f8fafc);
+  border: 1px solid var(--border-color, #cbd5e1);
+  border-radius: var(--radius-md, 10px);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 110px;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  background-color: var(--surface-color, #ffffff);
+  border-color: var(--accent-color, #2563eb);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.contact-form .btn {
+  align-self: flex-start;
+  cursor: pointer;
+}
 
 /* ==============================
-   9. ABOUT SECTION
+   12. ABOUT SECTION
 ================================= */
 
 .about {
@@ -425,7 +641,7 @@ a:focus-visible {
 
 
 /* ==============================
-   11. FOOTER
+   13. FOOTER
 ================================= */
 
 .footer {
@@ -438,7 +654,7 @@ a:focus-visible {
 
 
 /* ==============================
-   12. TABLET RESPONSIVENESS
+   14. TABLET RESPONSIVENESS
 ================================= */
 
 @media (max-width: 992px) {
@@ -471,7 +687,7 @@ a:focus-visible {
 
 
 /* ==============================
-   13. MOBILE RESPONSIVENESS
+   15. MOBILE RESPONSIVENESS
 ================================= */
 
 @media (max-width: 768px) {
@@ -550,7 +766,7 @@ a:focus-visible {
 
 
 /* ==============================
-   14. SMALL MOBILE DEVICES
+   16. SMALL MOBILE DEVICES
 ================================= */
 
 @media (max-width: 480px) {
@@ -611,7 +827,7 @@ a:focus-visible {
 
 
 /* ==============================
-   15. ACCESSIBILITY
+   17. ACCESSIBILITY
 ================================= */
 
 @media (prefers-reduced-motion: reduce) {
