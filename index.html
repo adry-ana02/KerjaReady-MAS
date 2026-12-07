@@ -2,423 +2,1520 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KerjaReady ♡</title>
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap');
 
-    <meta name="description"
-          content="KerjaReady-MAS helps Malaysian first-time job seekers understand job requirements, assess their suitability and plan their career journey.">
+:root {
+    --pink: #ff70a6;
+    --pink-dark: #ed4f8b;
+    --pink-light: #fff0f5;
+    --purple: #a78bfa;
+    --dark: #292333;
+    --muted: #81788b;
+    --white: #ffffff;
+    --border: #f1dce6;
+    --bg: #fffafd;
+}
 
-    <title>KerjaReady-MAS | Home</title>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
 
-    <!-- Google Fonts -->
-    <link rel="preconnect"
-          href="https://fonts.googleapis.com">
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--dark);
+    line-height: 1.6;
+}
 
-    <link rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossorigin>
+h1, h2, h3 {
+    font-family: 'Outfit', sans-serif;
+}
 
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
-          rel="stylesheet">
+button, input, select, textarea {
+    font: inherit;
+}
 
-    <!-- External CSS -->
-    <link rel="stylesheet" href="css/style.css">
+button {
+    cursor: pointer;
+    border: none;
+}
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255,250,253,.96);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--border);
+    padding: 17px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: 'Outfit', sans-serif;
+    font-size: 23px;
+    font-weight: 900;
+    color: var(--pink-dark);
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    gap: 28px;
+}
+
+.nav-links a {
+    color: var(--dark);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.nav-links a:hover {
+    color: var(--pink-dark);
+}
+
+.menu-btn {
+    display: none;
+    background: none;
+    font-size: 25px;
+}
+
+section {
+    padding: 85px 9%;
+    scroll-margin-top: 75px;
+}
+
+.hero {
+    min-height: 650px;
+    display: flex;
+    align-items: center;
+    background:
+        radial-gradient(circle at 90% 20%, #ffe0ec 0, transparent 30%),
+        radial-gradient(circle at 5% 90%, #f1e8ff 0, transparent 30%),
+        var(--bg);
+}
+
+.hero-content {
+    max-width: 780px;
+}
+
+.eyebrow {
+    display: inline-block;
+    padding: 8px 17px;
+    background: var(--pink-light);
+    color: var(--pink-dark);
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(48px, 7vw, 83px);
+    line-height: 1.05;
+    letter-spacing: -3px;
+    margin-bottom: 22px;
+}
+
+.hero h1 span {
+    color: var(--pink-dark);
+    font-style: italic;
+}
+
+.hero p {
+    color: var(--muted);
+    max-width: 570px;
+    font-size: 17px;
+    margin-bottom: 28px;
+}
+
+.button-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 13px;
+}
+
+.btn {
+    display: inline-block;
+    text-decoration: none;
+    padding: 14px 24px;
+    border-radius: 13px;
+    font-weight: 800;
+    transition: .25s;
+}
+
+.btn-primary {
+    background: var(--pink);
+    color: white;
+    box-shadow: 0 5px 15px #ff70a640;
+}
+
+.btn-primary:hover {
+    background: var(--pink-dark);
+    transform: translateY(-3px);
+}
+
+.btn-secondary {
+    background: white;
+    color: var(--pink-dark);
+    border: 1px solid var(--border);
+}
+
+.btn-secondary:hover {
+    background: var(--pink-light);
+}
+
+.hero-note {
+    margin-top: 30px;
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 700;
+}
+
+.meme {
+    margin-top: 22px;
+    padding: 17px;
+    background: var(--pink-light);
+    color: var(--pink-dark);
+    border-radius: 13px;
+    font-size: 13px;
+    font-weight: 800;
+    text-align: center;
+    line-height: 1.8;
+}
+
+.marquee {
+    overflow: hidden;
+    white-space: nowrap;
+    background: var(--pink);
+    color: white;
+    padding: 13px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    font-size: 13px;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading .eyebrow {
+    margin-bottom: 12px;
+}
+
+.section-heading h2 {
+    font-size: clamp(30px, 4vw, 43px);
+    margin-bottom: 10px;
+}
+
+.section-heading h2 em {
+    color: var(--pink-dark);
+}
+
+.section-heading p {
+    color: var(--muted);
+    max-width: 680px;
+    margin: auto;
+}
+
+.features {
+    background: white;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.feature-card {
+    padding: 30px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    transition: .25s;
+}
+
+.feature-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px #ed4f8b15;
+}
+
+.feature-icon {
+    font-size: 34px;
+    margin-bottom: 17px;
+}
+
+.feature-card h3 {
+    margin-bottom: 10px;
+    font-size: 20px;
+}
+
+.feature-card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.profile-section {
+    background: #fff6fa;
+}
+
+.main-card {
+    max-width: 850px;
+    margin: auto;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 40px;
+    box-shadow: 0 10px 40px #ed4f8b0c;
+}
+
+.card-heading {
+    margin-bottom: 30px;
+}
+
+.card-heading h3 {
+    font-size: 26px;
+}
+
+.card-heading p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group.full {
+    grid-column: 1 / -1;
+}
+
+label {
+    font-size: 13px;
+    font-weight: 800;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    outline: none;
+    background: #fffafd;
+    color: var(--dark);
+    transition: .2s;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: var(--pink);
+    box-shadow: 0 0 0 3px #ff70a620;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 130px;
+}
+
+.form-tip {
+    padding: 17px;
+    margin: 22px 0;
+    background: var(--pink-light);
+    border-radius: 12px;
+    font-size: 13px;
+    color: var(--pink-dark);
+    font-weight: 700;
+}
+
+.save-btn {
+    width: 100%;
+    background: var(--pink);
+    color: white;
+    padding: 15px;
+    border-radius: 12px;
+    font-weight: 900;
+    transition: .2s;
+}
+
+.save-btn:hover {
+    background: var(--pink-dark);
+}
+
+.small-note {
+    text-align: center;
+    margin-top: 13px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.status {
+    margin-top: 15px;
+    font-size: 13px;
+    font-weight: 800;
+    text-align: center;
+}
+
+.analyser-section {
+    background: white;
+}
+
+.analyser-card {
+    max-width: 850px;
+    margin: auto;
+}
+
+.sample-btn {
+    background: var(--pink-light);
+    color: var(--pink-dark);
+    padding: 10px 15px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 800;
+    margin: 12px 0;
+}
+
+.analyser-card textarea {
+    min-height: 220px;
+    margin-bottom: 18px;
+}
+
+.result {
+    display: none;
+    margin-top: 30px;
+    padding: 25px;
+    background: #fff6fa;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+}
+
+.result h3 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.match-number {
+    font-family: 'Outfit', sans-serif;
+    font-size: 52px;
+    color: var(--pink-dark);
+    font-weight: 900;
+}
+
+.progress-bg {
+    background: #f1dce6;
+    height: 12px;
+    border-radius: 20px;
+    margin: 12px 0 22px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    background: linear-gradient(90deg, var(--pink), var(--purple));
+    height: 100%;
+    width: 0%;
+    transition: .5s;
+}
+
+.result-list {
+    margin-top: 10px;
+    padding-left: 20px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.result-list li {
+    margin: 6px 0;
+}
+
+.career-section {
+    background: #fff6fa;
+}
+
+.career-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.career-card {
+    background: white;
+    padding: 27px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    transition: .2s;
+}
+
+.career-card:hover {
+    transform: translateY(-5px);
+}
+
+.career-card .icon {
+    font-size: 32px;
+}
+
+.career-card h3 {
+    margin: 13px 0 8px;
+}
+
+.career-card p {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.career-tag {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 6px 11px;
+    background: var(--pink-light);
+    color: var(--pink-dark);
+    font-size: 11px;
+    border-radius: 20px;
+    font-weight: 800;
+}
+
+.career-message {
+    text-align: center;
+    margin-top: 40px;
+    padding: 35px;
+    background: white;
+    border-radius: 20px;
+}
+
+.career-message h2 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.career-message p {
+    color: var(--muted);
+}
+
+footer {
+    text-align: center;
+    padding: 45px 20px;
+    background: var(--dark);
+    color: white;
+}
+
+footer h2 {
+    color: var(--pink);
+    font-size: 27px;
+}
+
+footer p {
+    color: #c8bfce;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+footer .copyright {
+    margin-top: 25px;
+    font-size: 11px;
+    color: #93899b;
+}
+
+@media(max-width: 800px) {
+    .feature-grid, .career-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    section {
+        padding: 65px 6%;
+    }
+}
+
+@media(max-width: 600px) {
+    nav {
+        padding: 15px 5%;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        width: 100%;
+        padding: 20px;
+        background: white;
+        flex-direction: column;
+        gap: 17px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .hero {
+        min-height: 570px;
+    }
+
+    .hero h1 {
+        letter-spacing: -2px;
+    }
+
+    .feature-grid, .career-grid, .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .main-card {
+        padding: 25px 18px;
+    }
+
+    .form-group.full {
+        grid-column: auto;
+    }
+
+    .match-number {
+        font-size: 42px;
+    }
+}
+
+
+.meme-image {
+    display: block;
+    width: min(100%, 280px);
+    max-height: 250px;
+    object-fit: contain;
+    margin: 14px auto 0;
+    border-radius: 12px;
+}
+
+
+.resume-upload-card {
+    margin: 18px 0 24px;
+    padding: 22px;
+    border: 1px dashed var(--pink);
+    border-radius: 16px;
+    background: #fff8fb;
+}
+.resume-upload-card h3 { margin-bottom: 6px; }
+.resume-upload-card p { color: var(--muted); font-size: 13px; margin-bottom: 14px; }
+.resume-upload-card input[type="file"] { background: white; margin: 8px 0; }
+.resume-status { margin-top: 10px; font-size: 13px; font-weight: 700; color: var(--pink-dark); }
+.resume-preview { margin-top: 12px; padding: 12px; border-radius: 10px; background: white; color: var(--muted); font-size: 12px; max-height: 120px; overflow: auto; white-space: pre-wrap; }
+.resume-clear { margin-top: 8px; padding: 8px 12px; border-radius: 9px; background: #f1e8ff; color: #7253b5; font-size: 12px; font-weight: 800; }
+
+</style>
 </head>
 
 <body>
 
-    <!-- Navigation Bar -->
-    <header class="header">
-        <nav class="navbar container"
-             aria-label="Main navigation">
+<!-- NAVIGATION -->
+<nav>
+    <a href="#home" class="logo">♡ KerjaReady.</a>
 
-            <a href="index.html" class="logo">
-                Kerja<span>Ready.</span>
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+    <div class="nav-links" id="navLinks">
+        <a href="#home" onclick="closeMenu()">Home</a>
+        <a href="#profile" onclick="closeMenu()">My Profile</a>
+        <a href="#analyser" onclick="closeMenu()">Job analyser</a>
+        <a href="#career" onclick="closeMenu()">Career era</a>
+    </div>
+</nav>
+
+<!-- HOME -->
+<section class="hero" id="home">
+    <div class="hero-content">
+
+        <div class="eyebrow">
+            ✦ THE GEN Z CAREER SURVIVAL KIT ✦
+        </div>
+
+        <h1>
+            Unemployed?<br>
+            <span>Not on our watch.</span>
+        </h1>
+
+        <p>
+            Job hunting is stressful. Let's make it a little less
+            ✨ emotionally damaging ✨. Find roles that fit your
+            skills and plan your next move.
+        </p>
+
+        <div class="button-group">
+            <a href="#analyser" class="btn btn-primary">
+                Check my job match →
             </a>
 
-            <ul class="nav-links">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#problem">Why KerjaReady</a></li>
-                <li><a href="#features">Features</a></li>
-                <li><a href="#how-it-works">How It Works</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#contact">Contact</a></li>
+            <a href="#profile" class="btn btn-secondary">
+                Build my profile ♡
+            </a>
+        </div>
+
+        <div class="hero-note">
+            💗 Made for Malaysian students & first-time job seekers
+        </div>
+
+        <div class="meme">
+            ★ YOU GOT THIS ★<br>
+            Job application meme<br><br>
+            me applying for jobs like i have 10 years experience<br>
+            slay era ✨♡
+            <img src="assets/images/hero.png" alt="Job application meme" class="meme-image">
+        </div>
+
+    </div>
+</section>
+
+<div class="marquee">
+    LESS PANIC ✦ MORE PREP ✦ BIG CAREER ENERGY ✦
+    LESS PANIC ✦ MORE PREP ✦ BIG CAREER ENERGY ✦
+</div>
+
+<!-- FEATURES -->
+<section class="features">
+
+    <div class="section-heading">
+        <div class="eyebrow">REAL TALK BESTIE</div>
+
+        <h2>
+            Job hunting got you like <em>this?</em>
+        </h2>
+
+        <p>
+            We get it. Job ads can feel like they were written
+            for someone with 47 years of experience.
+            KerjaReady helps you break them down.
+        </p>
+    </div>
+
+    <div class="feature-grid">
+
+        <div class="feature-card">
+            <div class="feature-icon">🫠</div>
+            <h3>Requirements overload</h3>
+            <p>
+                Spot the skills and qualifications employers
+                mention in the job ad.
+            </p>
+            <div class="meme">
+                the job ad is doing TOO much
+            </div>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🕵️</div>
+            <h3>Am I even suitable?</h3>
+            <p>
+                Compare the job requirements with the skills
+                in your saved profile.
+            </p>
+            <div class="meme">
+                let's investigate, bestie
+            </div>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🌱</div>
+            <h3>What's my next move?</h3>
+            <p>
+                See which skills you could build and what
+                to check before applying.
+            </p>
+            <div class="meme">
+                character development arc
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- PROFILE -->
+<section class="profile-section" id="profile">
+
+    <div class="section-heading">
+        <div class="eyebrow">YOUR MAIN CHARACTER PROFILE</div>
+
+        <h2>
+            Tell us about yourself, <em>bestie.</em>
+        </h2>
+
+        <p>
+            Your skills count, even if they came from class projects,
+            clubs, volunteering or part-time work.
+            Put them on the record.
+        </p>
+
+        <div class="meme">
+            Profile meme<br>
+            trying to describe myself professionally
+            <img src="assets/images/profile.png" alt="Profile meme" class="meme-image">
+        </div>
+    </div>
+
+    <div class="main-card">
+
+        <div class="card-heading">
+            <h3>01 · THE PROFILE ERA</h3>
+            <br>
+            <h3>Let's get to know <em>you.</em></h3>
+            <p>
+                Save your details in this browser.
+                You can come back and edit them later.
+            </p>
+        </div>
+
+        <div class="form-tip">
+            🎀<br>
+            <strong>Skills are skills.</strong><br>
+            School projects? Team assignments? Canva obsession?
+            Add them. We don't gatekeep transferable skills here.
+        </div>
+
+        <form id="profileForm">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="fullname">Full name</label>
+                    <input
+                        id="fullname"
+                        type="text"
+                        placeholder="e.g. Aina"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="qualification">
+                        Highest qualification
+                    </label>
+
+                    <select id="qualification" required>
+                        <option value="">Choose one</option>
+                        <option>SPM</option>
+                        <option>Certificate</option>
+                        <option>Diploma</option>
+                        <option>Degree</option>
+                        <option>Master's</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="field">Field of study</label>
+                    <input
+                        id="field"
+                        type="text"
+                        placeholder="e.g. Business, IT, Arts"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="location">Preferred location</label>
+                    <input
+                        id="location"
+                        type="text"
+                        placeholder="e.g. Kajang, Selangor"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="experience">Experience</label>
+
+                    <select id="experience" required>
+                        <option value="">Choose one</option>
+                        <option>No experience</option>
+                        <option>Internship</option>
+                        <option>Less than 1 year</option>
+                        <option>1–3 years</option>
+                        <option>More than 3 years</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="worktype">Preferred work type</label>
+
+                    <select id="worktype" required>
+                        <option value="">Choose one</option>
+                        <option>Full-time</option>
+                        <option>Part-time</option>
+                        <option>Internship</option>
+                        <option>Remote</option>
+                        <option>Any</option>
+                    </select>
+                </div>
+
+                <div class="form-group full">
+                    <label for="skills">
+                        Your skills (separate each skill with a comma)
+                    </label>
+
+                    <textarea
+                        id="skills"
+                        placeholder="communication, teamwork, Excel, Canva, writing"
+                        required
+                    ></textarea>
+                </div>
+
+            </div>
+
+            <button type="submit" class="save-btn">
+                Save my profile ♡
+            </button>
+
+            <div class="status" id="profileStatus"></div>
+
+            <p class="small-note">
+                Saved locally in this browser only.
+                It is not uploaded to a server.
+            </p>
+
+        </form>
+
+    </div>
+</section>
+
+<!-- JOB ANALYSER -->
+<section class="analyser-section" id="analyser">
+
+    <div class="section-heading">
+        <div class="eyebrow">02 · THE JOB CHECK</div>
+
+        <h2>
+            Is this job giving <em>main character energy?</em>
+        </h2>
+
+        <p>
+            Upload your resume or use your saved profile, then paste a job description to check your match.
+        </p>
+
+        <div class="meme">
+            Job analyser meme<br>
+            me vs 100 job applications
+            <img src="assets/images/analyser.png" alt="Job analyser meme" class="meme-image">
+        </div>
+    </div>
+
+    <div class="analyser-card">
+
+        <label for="jobDescription">
+            📋 Drop the job ad here
+        </label>
+
+        <div class="resume-upload-card">
+            <h3>📄 Upload your resume, bestie</h3>
+            <p>Choose a PDF or DOCX file. KerjaReady will read the text in your browser and compare it with the job description.</p>
+            <input type="file" id="resumeFile" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+            <div class="resume-status" id="resumeStatus" aria-live="polite">No resume uploaded yet. You can still use your saved profile.</div>
+            <div class="resume-preview" id="resumePreview" hidden></div>
+            <button type="button" class="resume-clear" id="clearResume" hidden>Remove resume</button>
+            <p style="margin:10px 0 0">♡ Privacy note: your resume is processed locally in this browser and is not saved or sent to a server. Remove it or refresh the page to clear it.</p>
+        </div>
+
+        <br>
+
+        <button class="sample-btn" onclick="useSample()">
+            Use sample job ↗
+        </button>
+
+        <label for="jobDescription">
+            Full job description
+        </label>
+
+        <textarea
+            id="jobDescription"
+            placeholder="Paste the job title, requirements and responsibilities here..."
+        ></textarea>
+
+        <button class="save-btn" onclick="analyseJob()">
+            Am I suitable? Tell me bestie 💗
+        </button>
+
+        <div class="result" id="analysisResult">
+
+            <h3>Your job match results ✨</h3>
+
+            <div class="match-number" id="matchScore">0%</div>
+
+            <p id="matchMessage"></p>
+
+            <div class="progress-bg">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+
+            <h4>♡ Skills you already have</h4>
+            <ul class="result-list" id="matchedSkills"></ul>
+
+            <br>
+
+            <h4>🌱 Skills you could build</h4>
+            <ul class="result-list" id="missingSkills"></ul>
+
+            <br>
+
+            <h4>💡 Before you apply</h4>
+
+            <ul class="result-list">
+                <li>Check the minimum qualification requirements.</li>
+                <li>Review the job location and working arrangement.</li>
+                <li>Tailor your resume to the job responsibilities.</li>
+                <li>Highlight relevant projects and transferable skills.</li>
             </ul>
 
-            <a href="#features" class="btn btn-primary">
-                Get Started
-            </a>
-
-        </nav>
-    </header>
-
-    <main>
-
-        <!-- Hero Section -->
-        <section class="hero" id="home">
-
-            <div class="container hero-content">
-
-                <div class="hero-text">
-
-                    <span class="hero-label">
-                        YOUR CAREER JOURNEY STARTS HERE
-                    </span>
-
-                    <h1>
-                        Explore. Prepare.
-                        <span>Succeed.</span>
-                    </h1>
-
-                    <p>
-                        Helping Malaysian first-time job seekers
-                        understand job requirements, assess their
-                        suitability and confidently plan their
-                        next career steps.
-                    </p>
-
-                    <div class="hero-buttons">
-
-                        <a href="#features"
-                           class="btn btn-primary">
-                            Explore Careers
-                        </a>
-
-                        <a href="#how-it-works"
-                           class="btn btn-outline">
-                            How KerjaReady Works
-                        </a>
-
-                    </div>
-
-                </div>
-
-                <!-- Hero Illustration -->
-                <div class="hero-visual" aria-hidden="true">
-
-                    <div class="code-window">
-
-                        <div class="window-header">
-                            <span></span>
-                            <span></span>
-                            <span></span>
-                        </div>
-
-                        <div class="code-content">
-
-                            <div class="code-symbol">
-                                <svg xmlns="http://www.w3.org/2000/svg"
-                                     width="100"
-                                     height="100"
-                                     viewBox="0 0 24 24"
-                                     fill="none"
-                                     stroke="currentColor"
-                                     stroke-width="1.5"
-                                     stroke-linecap="round"
-                                     stroke-linejoin="round">
-
-                                    <rect x="2" y="7"
-                                          width="20" height="14"
-                                          rx="2"></rect>
-
-                                    <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path>
-
-                                    <path d="M2 12h20"></path>
-
-                                    <path d="M10 12v2h4v-2"></path>
-
-                                </svg>
-                            </div>
-
-                            <p>Be Prepared. Be Career-Ready.</p>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-        <!-- Problem Statement Section -->
-        <section class="problem" id="problem">
-            <div class="container">
-                <div class="section-heading">
-                    <h2> Why First-time Job Seekers Struggle</h2>
-                    <p>
-                        Entering the Malaysian job market for the first time can be overwhelming.
-                        KerjaReady addresses the three core hurdles holding entry-level applicants back.
-                    </p>
-                </div>
-                </div>
-
-                <div class="card-grid">
-                    <article class="feature-card">
-                        <div class="card-icon" aria-hidden="true">❓
-                        </div>
-                        <h3>Unclear Employer Expectations</h3>
-                        <p>
-                            Job descriptions often list broad or jargon-heavy requirements, making it
-                            difficult for first-time applicants to distinguish essential skills from optional ones.
-                        </p>
-                    </article>
-
-                    <article class="feature-card">
-                        <div class="card-icon" aria-hidden="true">⚖️
-                        </div>
-                        <h3>Difficulty Gauging Suitability</h3>
-                        <p>
-                            Without prior industry experience, candidates struggle to objectively measure
-                            how well their academic background, soft skills, and co-curricular activities match specific roles.
-                        </p>
-                    </article>
-
-                    <article class="feature-card">
-                        <div class="card-icon" aria-hidden="true">🧭
-                        </div>
-                        <h3>Lack of Structured Preparation</h3>
-                        <p>
-                            Job seekers frequently apply blindly without a clear roadmap for closing
-                            skill gaps, tailoring resumes, or preparing for industry-specific interviews.
-                        </p>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <!-- Features Section -->
-        <section class="features" id="features">
-
-            <div class="container">
-
-                <div class="section-heading">
-
-                    <h2>Explore Our Features</h2>
-
-                    <p>
-                        Everything you need to prepare
-                        for your first career opportunity Anu, test test hehe.
-                    </p>
-
-                </div>
-
-                <div class="card-grid">
-
-                    <!-- Card 1: Job Exploration -->
-                    <article class="feature-card">
-
-                        <div class="card-icon"
-                             aria-hidden="true">
-                            🔍
-                        </div>
-
-                        <h3>Explore Jobs</h3>
-
-                        <p>
-                            Discover different career opportunities
-                            and understand the qualifications,
-                            skills and requirements employers
-                            are looking for.
-                        </p>
-
-                    </article>
-
-                    <!-- Card 2: Career Assessment -->
-                    <article class="feature-card">
-
-                        <div class="card-icon"
-                             aria-hidden="true">
-                            📋
-                        </div>
-
-                        <h3>Career Assessment</h3>
-
-                        <p>
-                            Assess your current skills,
-                            qualifications and suitability
-                            for your desired career path.
-                        </p>
-
-                    </article>
-
-                    <!-- Card 3: Career Roadmap -->
-                    <article class="feature-card">
-
-                        <div class="card-icon"
-                             aria-hidden="true">
-                            🎯
-                        </div>
-
-                        <h3>Career Roadmap</h3>
-
-                        <p>
-                            Identify areas for improvement
-                            and plan actionable steps towards
-                            becoming career-ready.
-                        </p>
-
-                    </article>
-
-                </div>
-
-            </div>
-
-        </section>
-            <!-- How It Works Section -->
-        <section class="how-it-works" id="how-it-works">
-            <div class="container">
-                <div class="section-heading">
-                    <h2>How It Works</h2>
-                    <p>
-                        Four simple steps to go from uncertain applicant to confident candidate.
-                    </p>
-                </div>
-
-                <div class="steps-grid">
-                    <article class="step-card">
-                        <span class="step-number">01</span>
-                        <h3>Discover Roles</h3>
-                        <p>
-                            Explore entry-level career tracks and review the core competencies
-                            required across Malaysia's job market.
-                        </p>
-                    </article>
-
-                    <article class="step-card">
-                        <span class="step-number">02</span>
-                        <h3>Assess Your Readiness</h3>
-                        <p>
-                            Complete the Career Assessment to benchmark your existing skills and
-                            qualifications against your target role.
-                        </p>
-                    </article>
-
-                    <article class="step-card">
-                        <span class="step-number">03</span>
-                        <h3>Follow Your Roadmap</h3>
-                        <p>
-                            Receive a personalized preparation checklist highlighting what to learn,
-                            build, or refine before applying.
-                        </p>
-                    </article>
-
-                    <article class="step-card">
-                        <span class="step-number">04</span>
-                        <h3>Apply with Confidence</h3>
-                        <p>
-                            Enter applications and interviews equipped with a clear understanding
-                            of your strengths and role fit.
-                        </p>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-
-        <!-- About Section -->
-        <section class="about" id="about">
-
-            <div class="container">
-
-                <div class="section-heading">
-
-                    <h2>About KerjaReady-MAS</h2>
-
-                    <p>
-                        KerjaReady-MAS is a career readiness
-                        platform designed to support Malaysian
-                        first-time job seekers in understanding
-                        job requirements, evaluating their
-                        suitability and planning their next
-                        career steps with confidence.
-                    </p>
-
-                </div>
-
-            </div>
-
-        </section>
-
-        <!-- Call-to-Action Section -->
-        <section class="cta">
-
-            <div class="container">
-
-                <h2>Ready to Start Your Career Journey?</h2>
-
-                <p>
-                    Take the first step towards your future.
-                    Discover your potential and prepare
-                    for your next career opportunity.
-                </p>
-
-                <a href="#features"
-                   class="btn btn-light">
-                    Get Career-Ready
-                </a>
-
-            </div>
-
-        </section>
-
-    <!-- Contact Section -->
-        <section class="contact" id="contact">
-            <div class="container">
-                <div class="section-heading">
-                    <h2>Contact Us</h2>
-                    <p>
-                        Have questions, feedback, or partnership inquiries? Reach out to the KerjaReady-MAS team.
-                    </p>
-                </div>
-
-                <div class="contact-content">
-                    <div class="contact-info">
-                        <p><strong>Email:</strong> <a href="mailto:hello@kerjaready.my">hello@kerjaready.my</a></p>
-                        <p><strong>Location:</strong> Malaysia</p>
-                        <p><strong>Support Hours:</strong> Monday – Friday, 9:00 AM – 5:00 PM (MYT)</p>
-                    </div>
-
-                    <form class="contact-form" action="#" method="post">
-                        <div class="form-group">
-                            <label for="name">Full Name</label>
-                            <input type="text" id="name" name="name" placeholder="Your name" required>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="email">Email Address</label>
-                            <input type="email" id="email" name="email" placeholder="you@example.com" required>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="message">Message</label>
-                            <textarea id="message" name="message" rows="4" placeholder="How can we help you?" required></textarea>
-                        </div>
-
-                        <button type="submit" class="btn btn-primary">Send Message</button>
-                    </form>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- Footer -->
-    <footer class="footer">
-
-        <div class="container">
-
-            <p>
-                &copy; 2026 KerjaReady-MAS.
-                All rights reserved.
+            <p class="small-note">
+                Results are based on basic keyword matching. They do not guarantee employment or determine your actual suitability for a role.
             </p>
 
         </div>
 
-    </footer>
+    </div>
+</section>
+
+<!-- CAREER ERA -->
+<section class="career-section" id="career">
+
+    <div class="section-heading">
+
+        <div class="eyebrow">03 · YOUR FUTURE ERA</div>
+
+        <h2>
+            Career paths to <em>explore.</em>
+        </h2>
+
+        <p>
+            Some entry-level roles to get your brainstorming started.
+        </p>
+
+        <div class="meme">
+            Career meme<br>
+            manifesting the offer letter ✨
+            <img src="assets/images/career.png" alt="Career meme" class="meme-image">
+        </div>
+
+    </div>
+
+    <p class="small-note" id="careerRecommendationNote" aria-live="polite">Showing general entry-level roles. Add your field of study to see more relevant suggestions.</p>
+
+    <div class="career-grid" id="careerGrid"></div>
+
+    <div class="career-message">
+
+        <h2>YOUR PACE. YOUR JOURNEY.</h2>
+
+        <h2>
+            One step closer to your <em>career era.</em>
+        </h2>
+
+        <p>
+            You don't need to have it all figured out today.
+        </p>
+
+        <br>
+
+        <a href="#profile" class="btn btn-primary">
+            Let's do this ♡
+        </a>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+
+    <h2>♡ KerjaReady.</h2>
+
+    <p>Find your career. Keep your personality.</p>
+
+    <p class="copyright">
+        ILMUcode: Jom Bina · 2026
+    </p>
+
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js"></script>
+
+<script>
+
+// MOBILE NAVIGATION
+
+function toggleMenu() {
+    document.getElementById("navLinks").classList.toggle("active");
+}
+
+function closeMenu() {
+    document.getElementById("navLinks").classList.remove("active");
+}
+
+
+// PROFILE STORAGE
+
+const profileForm = document.getElementById("profileForm");
+
+function getProfile() {
+    return JSON.parse(
+        localStorage.getItem("kerjaReadyProfile")
+    ) || null;
+}
+
+
+// LOAD SAVED PROFILE
+
+function loadProfile() {
+
+    const profile = getProfile();
+
+    if (!profile) return;
+
+    document.getElementById("fullname").value =
+        profile.name || "";
+
+    document.getElementById("qualification").value =
+        profile.qualification || "";
+
+    document.getElementById("field").value =
+        profile.field || "";
+
+    document.getElementById("location").value =
+        profile.location || "";
+
+    document.getElementById("experience").value =
+        profile.experience || "";
+
+    document.getElementById("worktype").value =
+        profile.worktype || "";
+
+    document.getElementById("skills").value =
+        profile.skills || "";
+
+    document.getElementById("profileStatus").textContent =
+        "♡ Your saved profile has been loaded!";
+
+}
+
+
+// SAVE PROFILE
+
+profileForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const profile = {
+
+        name: document.getElementById("fullname").value.trim(),
+
+        qualification:
+            document.getElementById("qualification").value,
+
+        field:
+            document.getElementById("field").value.trim(),
+
+        location:
+            document.getElementById("location").value.trim(),
+
+        experience:
+            document.getElementById("experience").value,
+
+        worktype:
+            document.getElementById("worktype").value,
+
+        skills:
+            document.getElementById("skills").value.trim()
+
+    };
+
+    localStorage.setItem(
+        "kerjaReadyProfile",
+        JSON.stringify(profile)
+    );
+
+    document.getElementById("profileStatus").textContent =
+        "♡ Profile saved successfully!";
+
+    renderCareerPaths(profile.field);
+
+});
+
+
+// SAMPLE JOB DESCRIPTION
+
+function useSample() {
+
+    document.getElementById("jobDescription").value =
+`Junior Administrative Assistant
+
+Requirements:
+- Good communication skills
+- Proficient in Microsoft Excel and Word
+- Strong teamwork and organisation skills
+- Able to manage documents and data entry
+- Good time management
+- Basic computer skills
+
+Responsibilities:
+- Assist with daily administrative tasks
+- Maintain office records
+- Prepare reports and documents
+- Handle customer enquiries`;
+
+}
+
+
+// COMMON SKILLS DATABASE
+const COMMON_SKILLS = [
+    "communication", "teamwork", "leadership", "excel", "microsoft word",
+    "microsoft office", "data entry", "problem solving", "time management",
+    "organisation", "organization", "customer service", "project management",
+    "html", "css", "javascript", "python", "graphic design", "canva", "writing",
+    "research", "presentation", "adaptability", "creativity", "social media",
+    "digital marketing", "computer skills", "documentation", "administration",
+    "report writing", "troubleshooting", "technical support", "accounting",
+    "bookkeeping", "sales", "inventory management", "content creation",
+    "video editing", "database", "sql", "networking", " microsoft outlook"
+];
+
+let extractedResumeText = "";
+const resumeInput = document.getElementById("resumeFile");
+const resumeStatus = document.getElementById("resumeStatus");
+const resumePreview = document.getElementById("resumePreview");
+const clearResumeButton = document.getElementById("clearResume");
+
+if (window.pdfjsLib) {
+    pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+}
+
+function setResumeMessage(message, isError = false) {
+    resumeStatus.textContent = message;
+    resumeStatus.style.color = isError ? "#b4234d" : "var(--pink-dark)";
+}
+
+async function readPdf(file) {
+    if (!window.pdfjsLib) throw new Error("The PDF reader could not load. Check your internet connection and try again.");
+    const data = new Uint8Array(await file.arrayBuffer());
+    const pdf = await pdfjsLib.getDocument({ data }).promise;
+    let fullText = "";
+    for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber++) {
+        const page = await pdf.getPage(pageNumber);
+        const content = await page.getTextContent();
+        fullText += content.items.map(item => item.str).join(" ") + "\n";
+    }
+    return fullText;
+}
+
+async function readDocx(file) {
+    if (!window.mammoth) throw new Error("The DOCX reader could not load. Check your internet connection and try again.");
+    const result = await mammoth.extractRawText({ arrayBuffer: await file.arrayBuffer() });
+    return result.value || "";
+}
+
+resumeInput.addEventListener("change", async function () {
+    const file = this.files && this.files[0];
+    if (!file) return;
+    const allowed = /\.(pdf|docx)$/i.test(file.name);
+    if (!allowed) {
+        setResumeMessage("Please upload a PDF or DOCX file.", true);
+        this.value = "";
+        return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+        setResumeMessage("This file is larger than 5 MB. Please choose a smaller resume.", true);
+        this.value = "";
+        return;
+    }
+    setResumeMessage("Reading your resume... just a moment ♡");
+    resumePreview.hidden = true;
+    clearResumeButton.hidden = true;
+    try {
+        const text = file.name.toLowerCase().endsWith(".pdf")
+            ? await readPdf(file)
+            : await readDocx(file);
+        if (!text.trim()) throw new Error("No readable text was found. If this is a scanned PDF, try uploading a text-based PDF or DOCX.");
+        extractedResumeText = text;
+        setResumeMessage("Resume ready! KerjaReady can now compare its text with the job ad. ♡");
+        resumePreview.textContent = text.trim().slice(0, 1200) + (text.trim().length > 1200 ? "…" : "");
+        resumePreview.hidden = false;
+        clearResumeButton.hidden = false;
+    } catch (error) {
+        extractedResumeText = "";
+        setResumeMessage(error.message || "Sorry, we couldn't read that resume.", true);
+    }
+});
+
+clearResumeButton.addEventListener("click", function () {
+    extractedResumeText = "";
+    resumeInput.value = "";
+    resumePreview.textContent = "";
+    resumePreview.hidden = true;
+    clearResumeButton.hidden = true;
+    setResumeMessage("Resume removed. You can use your saved profile instead.");
+});
+
+function analyseJob() {
+    const profile = getProfile();
+    const jobTextRaw = document.getElementById("jobDescription").value;
+    const jobText = jobTextRaw.toLowerCase();
+
+    if (!jobText.trim()) {
+        alert("Please paste a job description first!");
+        return;
+    }
+    if (!extractedResumeText.trim() && !profile) {
+        alert("Upload your resume or save your profile first, bestie! ♡");
+        document.getElementById("profile").scrollIntoView({ behavior: "smooth" });
+        return;
+    }
+
+    // Resume text is used only in memory. The saved profile remains an optional extra source.
+    const sourceText = [extractedResumeText, profile ? [profile.qualification, profile.field, profile.experience, profile.skills].join(" ") : ""]
+        .join(" ").toLowerCase();
+    const requiredSkills = COMMON_SKILLS.filter(skill => jobText.includes(skill.trim()));
+    const matched = requiredSkills.filter(skill => sourceText.includes(skill.trim()));
+    const missing = requiredSkills.filter(skill => !matched.includes(skill));
+
+    let score = requiredSkills.length
+        ? Math.round((matched.length / requiredSkills.length) * 100)
+        : 0;
+    const hasSource = Boolean(extractedResumeText.trim());
+    const sourceLabel = hasSource ? "resume and saved profile" : "saved profile";
+
+    const degreeRequired = /\b(degree|bachelor|bsc|ba)\b/.test(jobText);
+    const diplomaRequired = /\bdiploma\b/.test(jobText);
+    const qualification = (profile?.qualification || "").toLowerCase();
+    let qualificationNote = "No clear qualification requirement detected in the pasted job ad.";
+    if (degreeRequired) {
+        const ok = /degree|master/.test(qualification) || /bachelor|degree|master/i.test(extractedResumeText);
+        qualificationNote = ok ? "A degree-level qualification appears in your details. Verify the employer's exact requirement." : "The job ad mentions a degree. We could not confirm one in the information provided.";
+    } else if (diplomaRequired) {
+        const ok = /diploma|degree|master/.test(qualification) || /diploma|bachelor|degree|master/i.test(extractedResumeText);
+        qualificationNote = ok ? "A diploma-level or higher qualification appears in your details. Verify the employer's exact requirement." : "The job ad mentions a diploma. We could not confirm one in the information provided.";
+    }
+
+    const result = document.getElementById("analysisResult");
+    document.getElementById("matchScore").textContent = requiredSkills.length ? score + "%" : "—";
+    document.getElementById("progressBar").style.width = (requiredSkills.length ? score : 0) + "%";
+
+    let message;
+    if (!requiredSkills.length) {
+        message = "We couldn't identify enough skills from this job ad to calculate a useful match. Try pasting the full requirements section.";
+    } else if (score >= 70) {
+        message = "Your " + sourceLabel + " show a strong keyword match! ✨ Review the full requirements before applying.";
+    } else if (score >= 40) {
+        message = "You have some relevant skills to highlight, with a few areas to build. 💗";
+    } else {
+        message = "There are skills in this job ad that aren't obvious in your information yet. That doesn't mean you shouldn't apply. 🌱";
+    }
+    document.getElementById("matchMessage").textContent = message;
+
+    function fillList(id, items, emptyText, prefix) {
+        const list = document.getElementById(id);
+        list.innerHTML = "";
+        if (!items.length) {
+            const li = document.createElement("li");
+            li.textContent = emptyText;
+            list.appendChild(li);
+            return;
+        }
+        items.forEach(item => {
+            const li = document.createElement("li");
+            li.textContent = prefix + item;
+            list.appendChild(li);
+        });
+    }
+    fillList("matchedSkills", matched, "No direct keyword matches found yet.", "✓ ");
+    fillList("missingSkills", missing, "No additional skills from our keyword list were identified.", "♡ ");
+
+    // Add a clear source label and indicative-score note to the result.
+    let sourceNote = document.getElementById("matchSourceNote");
+    if (!sourceNote) {
+        sourceNote = document.createElement("p");
+        sourceNote.id = "matchSourceNote";
+        sourceNote.className = "small-note";
+        result.appendChild(sourceNote);
+    }
+    sourceNote.textContent = "Compared using your " + sourceLabel + ". " + (requiredSkills.length ? "The percentage reflects matching terms from KerjaReady's basic skill list, not an AI hiring assessment." : "No percentage is shown because there were not enough recognised skill terms.");
+    result.style.display = "block";
+    result.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+// CAREER PATHS BASED ON FIELD OF STUDY
+
+const CAREER_PATHS = {
+    technology: {
+        label: "Technology & Computing",
+        roles: [
+            ["💻", "IT Support Assistant", "Help users troubleshoot technical issues and provide basic IT support.", "TECH & IT"],
+            ["🌐", "Junior Web Developer", "Build and maintain websites using basic web technologies.", "SOFTWARE & WEB"],
+            ["🗄️", "Junior Data Assistant", "Organise data, prepare reports and support database tasks.", "DATA"],
+            ["🔐", "Cybersecurity Assistant", "Support basic security checks, documentation and monitoring tasks.", "CYBERSECURITY"]
+        ]
+    },
+    business: {
+        label: "Business & Management",
+        roles: [
+            ["📊", "Administrative Assistant", "Manage documents, organise schedules and support office operations.", "ADMINISTRATION"],
+            ["📈", "Business Development Assistant", "Research potential clients and support business growth activities.", "BUSINESS"],
+            ["📣", "Marketing Assistant", "Support marketing campaigns, research and promotional activities.", "MARKETING"],
+            ["🤝", "HR Assistant", "Help coordinate recruitment, staff records and employee activities.", "HUMAN RESOURCES"]
+        ]
+    },
+    accounting: {
+        label: "Accounting & Finance",
+        roles: [
+            ["🧾", "Accounts Assistant", "Help prepare invoices, record transactions and organise financial documents.", "ACCOUNTING"],
+            ["📚", "Audit Assistant", "Support audit preparation, checking records and organising evidence.", "AUDIT"],
+            ["💰", "Finance Assistant", "Assist with budgets, payment records and basic financial reports.", "FINANCE"],
+            ["📊", "Payroll Assistant", "Support payroll records, attendance data and salary documentation.", "PAYROLL"]
+        ]
+    },
+    engineering: {
+        label: "Engineering",
+        roles: [
+            ["⚙️", "Junior Engineering Assistant", "Support technical documentation, inspections and engineering tasks.", "ENGINEERING"],
+            ["📐", "CAD Technician Assistant", "Help prepare and update technical drawings and design files.", "TECHNICAL DESIGN"],
+            ["🛠️", "Maintenance Assistant", "Assist with equipment checks, maintenance records and basic troubleshooting.", "MAINTENANCE"],
+            ["🏗️", "Project Assistant", "Help coordinate project schedules, documents and site information.", "PROJECTS"]
+        ]
+    },
+    creative: {
+        label: "Arts, Design & Creative Media",
+        roles: [
+            ["🎨", "Junior Graphic Designer", "Create visual content, marketing materials and digital designs.", "DESIGN"],
+            ["📱", "Social Media Assistant", "Assist with content creation, scheduling and online engagement.", "SOCIAL MEDIA"],
+            ["🎬", "Content Production Assistant", "Support photo, video and other digital content production.", "CREATIVE MEDIA"],
+            ["✏️", "Illustration Assistant", "Help prepare illustrations and visual assets for creative projects.", "ILLUSTRATION"]
+        ]
+    },
+    communication: {
+        label: "Communication & Media",
+        roles: [
+            ["📰", "Public Relations Assistant", "Support media updates, event coordination and communication materials.", "PUBLIC RELATIONS"],
+            ["📱", "Social Media Assistant", "Create and schedule content and help manage online engagement.", "SOCIAL MEDIA"],
+            ["✍️", "Content Writer Assistant", "Draft, edit and organise written content for different audiences.", "WRITING"],
+            ["🎤", "Corporate Communications Assistant", "Help prepare announcements, internal updates and communication materials.", "COMMUNICATION"]
+        ]
+    },
+    education: {
+        label: "Education & Languages",
+        roles: [
+            ["📚", "Teaching Assistant", "Support classroom activities, learning materials and student progress.", "EDUCATION"],
+            ["🧒", "Early Childhood Assistant", "Assist with daily learning activities and child development programmes.", "EARLY CHILDHOOD"],
+            ["📝", "Training Assistant", "Help organise training sessions, materials and participant records.", "TRAINING"],
+            ["🌏", "Language Support Assistant", "Assist with language-related content, communication and learning tasks.", "LANGUAGES"]
+        ]
+    },
+    health: {
+        label: "Health & Life Sciences",
+        roles: [
+            ["🧪", "Laboratory Assistant", "Prepare materials, organise samples and support routine lab activities.", "LABORATORY"],
+            ["🏥", "Healthcare Administrative Assistant", "Support appointments, records and day-to-day healthcare administration.", "HEALTHCARE"],
+            ["🔬", "Research Assistant", "Help collect information, organise data and support research activities.", "RESEARCH"],
+            ["🩺", "Clinical Support Assistant", "Assist healthcare teams with appropriate non-clinical support tasks.", "CLINICAL SUPPORT"]
+        ]
+    },
+    hospitality: {
+        label: "Hospitality & Tourism",
+        roles: [
+            ["🏨", "Hotel Front Desk Assistant", "Welcome guests, handle enquiries and support check-in activities.", "HOSPITALITY"],
+            ["🧳", "Tourism Assistant", "Help coordinate travel information, bookings and visitor services.", "TOURISM"],
+            ["🍽️", "Food & Beverage Assistant", "Support guest service and daily food and beverage operations.", "FOOD & BEVERAGE"],
+            ["🎟️", "Event Assistant", "Help organise event schedules, registrations and guest arrangements.", "EVENTS"]
+        ]
+    },
+    science: {
+        label: "Science & Research",
+        roles: [
+            ["🔬", "Research Assistant", "Support data collection, literature searches and research documentation.", "RESEARCH"],
+            ["🧪", "Laboratory Assistant", "Prepare equipment and support routine laboratory procedures.", "LABORATORY"],
+            ["📊", "Data Collection Assistant", "Gather, organise and check information for research projects.", "DATA"],
+            ["🌱", "Environmental Assistant", "Support environmental monitoring, fieldwork and reporting tasks.", "ENVIRONMENT"]
+        ]
+    },
+    general: {
+        label: "General entry-level opportunities",
+        roles: [
+            ["📁", "Administrative Assistant", "Support office operations, documents and communication.", "ADMINISTRATION"],
+            ["💬", "Customer Service Assistant", "Help customers and answer everyday enquiries.", "CUSTOMER SERVICE"],
+            ["📱", "Digital Marketing Assistant", "Support social media, campaigns and content.", "MARKETING"],
+            ["🤝", "HR Assistant", "Help coordinate recruitment and employee records.", "HUMAN RESOURCES"],
+            ["🛍️", "Sales Assistant", "Support customers and sales activities.", "SALES"],
+            ["📦", "Operations Assistant", "Help coordinate daily operations, records and team tasks.", "OPERATIONS"]
+        ]
+    }
+};
+
+function getCareerCategory(field) {
+    const value = (field || "").toLowerCase();
+    if (/computer|information technology|\bit\b|software|programming|cyber|data science|computer science|multimedia computing/.test(value)) return "technology";
+    if (/account|finance|banking|economics|taxation/.test(value)) return "accounting";
+    if (/business|management|entrepreneur|administration|human resource|hr|marketing|commerce/.test(value)) return "business";
+    if (/engineer|mechanical|electrical|civil|chemical|mechatronic|automotive/.test(value)) return "engineering";
+    if (/graphic|design|fine art|visual art|animation|creative|illustration|photography/.test(value)) return "creative";
+    if (/communication|journalism|mass comm|media|public relation|broadcast|linguistic/.test(value)) return "communication";
+    if (/education|teaching| tesl|language|english| early childhood/.test(value)) return "education";
+    if (/health|medical|nursing|pharmacy|biomedical|nutrition|physio|dent|medicine/.test(value)) return "health";
+    if (/hospitality|tourism|hotel|culinary|event management/.test(value)) return "hospitality";
+    if (/science|biology|chemistry|physics|environment|biotechnology|mathematics|statistics/.test(value)) return "science";
+    return "general";
+}
+
+function renderCareerPaths(field) {
+    const grid = document.getElementById("careerGrid");
+    const note = document.getElementById("careerRecommendationNote");
+    if (!grid || !note) return;
+
+    const hasField = Boolean((field || "").trim());
+    const category = getCareerCategory(field);
+    const selected = CAREER_PATHS[category] || CAREER_PATHS.general;
+
+    note.textContent = hasField
+        ? "Career ideas based on your field of study: " + selected.label + ". These are suggestions to explore, not limits on what you can apply for."
+        : "Showing general entry-level roles. Add your field of study to see more relevant suggestions.";
+
+    grid.innerHTML = selected.roles.map(role => `
+        <div class="career-card">
+            <div class="icon">${role[0]}</div>
+            <h3>${role[1]}</h3>
+            <p>${role[2]}</p>
+            <span class="career-tag">${role[3]}</span>
+        </div>
+    `).join("");
+}
+
+// Update suggestions as the field of study is entered or edited.
+const fieldInput = document.getElementById("field");
+if (fieldInput) {
+    fieldInput.addEventListener("input", function () {
+        renderCareerPaths(this.value);
+    });
+}
+
+// LOAD SAVED PROFILE WHEN WEBSITE OPENS
+
+window.addEventListener("DOMContentLoaded", function () {
+    loadProfile();
+    renderCareerPaths(getProfile()?.field || "");
+});
+
+</script>
 
 </body>
 </html>
